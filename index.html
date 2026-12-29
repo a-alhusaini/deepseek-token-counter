@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic Token Counter — DeepSeek V4.1 Flash 1214</title>
+  <meta name="description" content="Count tokens with the exact DeepSeek V4.1 Flash 1214 tokenizer. Runs entirely in your browser — no text leaves your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='serif'%3E%D8%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">ذ</div>
+        <div>
+          <h1>Arabic Token Counter</h1>
+          <p class="subtitle">DeepSeek V4.1 Flash 1214 tokenizer · runs entirely in your browser</p>
+        </div>
+      </div>
+      <a class="source-link" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noreferrer">
+        Tokenizer source <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <section class="card composer">
+      <label for="input">Text</label>
+
+      <textarea id="input" dir="auto" spellcheck="false" rows="6"
+        placeholder="Type or paste text…">ذَهَبَ خَالِدٌ إلى المَدْرَسَة</textarea>
+
+      <div class="composer-foot">
+        <span id="status" class="status" data-state="loading">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Loading tokenizer…</span>
+        </span>
+        <button id="clear" class="ghost-btn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Counts">
+      <div class="stat">
+        <span class="stat-label">Tokens</span>
+        <span class="stat-value" id="stat-tokens">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Characters</span>
+        <span class="stat-value" id="stat-chars">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">No spaces</span>
+        <span class="stat-value" id="stat-nonspace">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Words</span>
+        <span class="stat-value" id="stat-words">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">UTF-8 bytes</span>
+        <span class="stat-value" id="stat-bytes">0</span>
+      </div>
+    </section>
+
+    <section class="card breakdown">
+      <div class="breakdown-head">
+        <h2>Token breakdown</h2>
+        <span class="hint">Special tokens excluded · <span id="breakdown-count">0</span> tokens</span>
+      </div>
+
+      <div id="tokens" class="tokens" dir="auto" aria-live="polite"></div>
+      <p id="empty-note" class="empty-note" hidden>Start typing to see the token breakdown.</p>
+    </section>
+
+    <section class="card info">
+      <h2>Good to know</h2>
+      <ul>
+        <li>Each chip is one BPE token with its vocabulary ID. <code>␣</code> marks a space, <code>⏎</code> a newline, and <code>⇥</code> a tab.</li>
+        <li>Arabic diacritics (tashkeel) are tokenized separately: the same sentence is <strong>15 tokens</strong> with them and <strong>6 tokens</strong> without.</li>
+        <li>This counts tokens in the visible text. Billed API output tokens can also include hidden reasoning or special tokens — use the provider’s <code>usage</code> field for exact billing.</li>
+        <li>Everything runs locally in a Web Worker. Your text never leaves this device.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>Tokenizer: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noreferrer">deepseek-ai/DeepSeek-V4.1-Flash-1214</a> (MIT) · <a href="https://github.com/huggingface/tokenizers" target="_blank" rel="noreferrer">tokenizers-wasm</a> (Apache-2.0)</span>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript">This tool needs JavaScript enabled to run the tokenizer in your browser.</p>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
